@@ -17,4 +17,11 @@
 #include "Shaders/BookOfMetalShaders/ShapingFunctions/ShapingFunctionParams.h"
 #include "Shaders/SDF/SDFParams.h"
 
+#include "Shaders/Metaballs/MarchingCubesColorBlobParams.h"
+#include "Shaders/Metaballs/VertexPositionNormalColor.h"
+#if defined(__METAL_VERSION__)
+#include "Shaders/Metaballs/edgeTable.h"
+#include "Shaders/Metaballs/triTable.h"
+#endif // defined(__METAL_VERSION__)
+
 #endif /* BridgingHeader_h */

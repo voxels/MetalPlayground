@@ -13,7 +13,17 @@ struct MainNavigationView: View {
     
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
+            
             List(selection: $selectedRoute) {
+                Section("Extended Examples") {
+                    ForEach(NavigationRoute.extendedExamples) { route in
+                        NavigationLink(value: route) {
+                            Text(route.title)
+                                .tag(route)
+                        }
+                    }
+                }
+
                 Section("Simple Examples") {
                     ForEach(NavigationRoute.simpleExamples) { route in
                         NavigationLink(value: route) {
@@ -49,6 +59,8 @@ struct MainNavigationView: View {
                     MetalView()
                 case .example2:
                     ShaderProtocolAdjustmentView()
+                case .example3:
+                    MarchingCubesColorBlobView()
                 case .helloWorld:
                     HelloWorldMetalView()
                 case .colorPicker:
@@ -74,6 +86,7 @@ struct MainNavigationView: View {
     enum NavigationRoute: String, CaseIterable, Identifiable {
         case example1
         case example2
+        case example3
         case helloWorld
         case colorPicker
         case sineTransition
@@ -88,6 +101,8 @@ struct MainNavigationView: View {
                 "Basic Cross Platform MetalView"
             case .example2:
                 "Protocol-based MetalView"
+            case .example3:
+                "Metaballs"
             case .helloWorld:
                 "Hello World"
             case .colorPicker:
@@ -110,6 +125,9 @@ struct MainNavigationView: View {
         static let simpleExamples: [NavigationRoute] = [
             .example1,
             .example2
+        ]
+        static let extendedExamples:[NavigationRoute] = [
+            .example3
         ]
         static let sdfDrawingExamples: [NavigationRoute] = [
             .sdfDrawing
